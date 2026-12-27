@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcriber</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2317324d'/%3E%3Cpath d='M4 6v4M8 3v10M12 5v6' stroke='%23ffd84d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-state="idle">
+  <header class="deck" id="deck">
+    <div class="deck-inner">
+      <section class="view view-idle">
+        <h1>Drop a recording here to turn it into text</h1>
+        <div class="row">
+          <button type="button" class="primary" id="choose">Choose a file</button>
+          <button type="button" id="record"><span class="dot"></span>Record</button>
+        </div>
+        <p class="quiet">Audio or video. It stays on this Mac.</p>
+      </section>
+
+      <section class="view view-recording">
+        <p class="big"><span class="dot live"></span>Recording <span id="timer">0:00</span></p>
+        <div class="row">
+          <button type="button" class="primary" id="stop">Stop and transcribe</button>
+          <button type="button" id="discard">Discard</button>
+        </div>
+      </section>
+
+      <section class="view view-loaded">
+        <div class="titlebar">
+          <h2 id="name"></h2>
+          <button type="button" id="new">New transcript</button>
+        </div>
+        <div class="player">
+          <button type="button" id="play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="icon-play" d="M5 3l12 7-12 7z"/><path class="icon-pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+          <div class="wave">
+            <canvas id="wave"></canvas>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Playback position">
+          </div>
+        </div>
+        <div class="statusline">
+          <p id="status" role="status"></p>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main>
+    <div class="settings">
+      <label>Language <select id="language"></select></label>
+      <label>Quality <select id="quality"></select></label>
+      <button type="button" id="again">Transcribe again</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+
+    <section id="result" hidden>
+      <div class="actions">
+        <button type="button" class="primary" id="copy">Copy text</button>
+        <button type="button" id="txt">Download .txt</button>
+        <button type="button" id="srt">Download .srt</button>
+      </div>
+      <ol id="lines"></ol>
+    </section>
+  </main>
+
+  <input type="file" id="file" accept="audio/*,video/*,.mkv,.flac,.opus,.ogg,.m4a" hidden>
+  <audio id="audio"></audio>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Speech models, if any are ever saved here
+*.bin
+*.bin.part
+
+# Personal Claude Code settings
+.claude/settings.local.json
