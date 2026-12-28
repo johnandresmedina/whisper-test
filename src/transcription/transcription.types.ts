@@ -16,9 +16,9 @@ interface AudioSummary {
 
 // What the page receives while a transcription runs, one JSON object per line.
 type TranscriptionEvent =
-  | { type: "progress"; stage: "download" | "listen"; percent: number }
-  | ({ type: "audio" } & AudioSummary)
-  | ({ type: "result" } & Transcript)
-  | { type: "error"; message: string };
+  | { type: 'progress'; stage: 'download' | 'listen'; percent: number }
+  | ({ type: 'audio' } & AudioSummary)
+  | ({ type: 'result' } & Transcript)
+  | { type: 'error'; message: string };
 
 export type { Segment, Transcript, AudioSummary, TranscriptionEvent };

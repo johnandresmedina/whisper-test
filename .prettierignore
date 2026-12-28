@@ -1,4 +1,5 @@
 dist/
-.test-build/
+coverage/
 pnpm-lock.yaml
 docs/
+.claude/skills/

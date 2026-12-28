@@ -1,5 +1,5 @@
 // Shared by the page and the tests. Segments are { start, end, text }, times in ms.
-const pad = (n, width = 2) => String(n).padStart(width, "0");
+const pad = (n, width = 2) => String(n).padStart(width, '0');
 
 const split = (ms) => {
   const total = Math.max(0, Math.round(ms));
@@ -22,23 +22,18 @@ function srtTime(ms) {
 }
 
 const spoken = (segments) =>
-  segments
-    .map((s) => ({ ...s, text: s.text.replace(/\s+/g, " ").trim() }))
-    .filter((s) => s.text);
+  segments.map((s) => ({ ...s, text: s.text.replace(/\s+/g, ' ').trim() })).filter((s) => s.text);
 
 function toTxt(segments) {
   return spoken(segments)
     .map((s) => `${s.text}\n`)
-    .join("");
+    .join('');
 }
 
 function toSrt(segments) {
   return spoken(segments)
-    .map(
-      (s, i) =>
-        `${i + 1}\n${srtTime(s.start)} --> ${srtTime(s.end)}\n${s.text}\n`,
-    )
-    .join("\n");
+    .map((s, i) => `${i + 1}\n${srtTime(s.start)} --> ${srtTime(s.end)}\n${s.text}\n`)
+    .join('\n');
 }
 
 export { clock, toTxt, toSrt };

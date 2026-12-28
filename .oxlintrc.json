@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+  "jsPlugins": ["./lint/exports-at-end.js"],
+  "options": { "typeAware": true },
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["dist/", "coverage/"],
+  "rules": {
+    // Exports go together at the end of the file, never inline on a declaration.
+    "exports-at-end/no-inline": "error",
+    "import/exports-last": "error",
+
+    // Useful checks outside oxlint's "correctness" group.
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-redeclare": "error",
+    "no-regex-spaces": "error",
+    "preserve-caught-error": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.ts", "test/**/*.ts"],
+      "env": { "node": true },
+      "rules": {
+        "no-array-constructor": "error",
+        "typescript/ban-ts-comment": "error",
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-misused-promises": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unnecessary-type-assertion": "error",
+        "typescript/no-unnecessary-type-constraint": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-enum-comparison": "error",
+        "typescript/no-unsafe-function-type": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error",
+        "typescript/only-throw-error": "error",
+        "typescript/prefer-promise-reject-errors": "error",
+        "typescript/require-await": "error",
+        "typescript/restrict-plus-operands": "error"
+      }
+    },
+    {
+      // Fakes are async to match the real methods, even when they have nothing to wait for.
+      "files": ["src/**/*.spec.ts", "test/**/*.ts"],
+      "rules": { "typescript/require-await": "off" }
+    },
+    {
+      "files": ["public/**/*.js"],
+      "env": { "browser": true },
+      "rules": { "no-undef": "error" }
+    },
+    {
+      "files": ["test/**/*.js", "lint/**/*.js"],
+      "env": { "node": true },
+      "rules": { "no-undef": "error" }
+    }
+  ]
+}

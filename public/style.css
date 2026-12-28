@@ -8,8 +8,8 @@
   --paper: #ffffff;
   --muted: #56697b;
   --rule: #c9d4de;
-  --ui: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  --reading: Charter, "Bitstream Charter", Georgia, serif;
+  --ui: 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
+  --reading: Charter, 'Bitstream Charter', Georgia, serif;
 }
 
 * {
@@ -55,10 +55,10 @@ main {
   display: none;
   min-width: 0;
 }
-[data-state="idle"] .view-idle,
-[data-state="recording"] .view-recording,
-[data-state="working"] .view-loaded,
-[data-state="ready"] .view-loaded {
+[data-state='idle'] .view-idle,
+[data-state='recording'] .view-recording,
+[data-state='working'] .view-loaded,
+[data-state='ready'] .view-loaded {
   display: grid;
   gap: 1.25rem;
 }
@@ -174,8 +174,8 @@ button:disabled {
   min-height: 2.25rem;
   color: #d5e0ea;
 }
-[data-state="ready"] #cancel,
-[data-state="working"] #new {
+[data-state='ready'] #cancel,
+[data-state='working'] #new {
   display: none;
 }
 .player {

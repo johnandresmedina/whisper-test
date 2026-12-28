@@ -17,24 +17,16 @@
         <section class="view view-idle">
           <h1>Drop a recording here to turn it into text</h1>
           <div class="row">
-            <button type="button" class="primary" id="choose">
-              Choose a file
-            </button>
-            <button type="button" id="record">
-              <span class="dot"></span>Record
-            </button>
+            <button type="button" class="primary" id="choose">Choose a file</button>
+            <button type="button" id="record"><span class="dot"></span>Record</button>
           </div>
           <p class="quiet">Audio or video. It stays on this Mac.</p>
         </section>
 
         <section class="view view-recording">
-          <p class="big">
-            <span class="dot live"></span>Recording <span id="timer">0:00</span>
-          </p>
+          <p class="big"><span class="dot live"></span>Recording <span id="timer">0:00</span></p>
           <div class="row">
-            <button type="button" class="primary" id="stop">
-              Stop and transcribe
-            </button>
+            <button type="button" class="primary" id="stop">Stop and transcribe</button>
             <button type="button" id="discard">Discard</button>
           </div>
         </section>
@@ -96,12 +88,7 @@
       </section>
     </main>
 
-    <input
-      type="file"
-      id="file"
-      accept="audio/*,video/*,.mkv,.flac,.opus,.ogg,.m4a"
-      hidden
-    />
+    <input type="file" id="file" accept="audio/*,video/*,.mkv,.flac,.opus,.ogg,.m4a" hidden />
     <audio id="audio"></audio>
   </body>
 </html>
