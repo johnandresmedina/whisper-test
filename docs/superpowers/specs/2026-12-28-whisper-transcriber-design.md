@@ -23,7 +23,7 @@ Audio leaving the Mac. The server listens on 127.0.0.1 only, and uploads are del
 2. **Node + whisper.cpp (picked by the user):** same models converted, uses the Mac's GPU, lighter setup.
 
 ## Left to the builder
-- No npm dependencies: Node's built-in HTTP server and test runner, and a plain HTML page.
+- Originally no npm dependencies. Later moved to NestJS and TypeScript at the user's request; the page stays plain HTML and tests still use Node's test runner.
 - ffmpeg converts any input to 16 kHz mono WAV; `whisper-cli` transcribes it to JSON.
 - Which model file backs each quality level.
 - One transcription at a time.
