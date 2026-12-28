@@ -1,11 +1,11 @@
 import { NestFactory } from '@nestjs/core';
-import type { NestExpressApplication } from '@nestjs/platform-express';
+import { NodeAdapter } from '@nestjs/platform-node';
 import { AppModule } from './app.module.js';
 import { APP_OPTIONS, configureApp } from './app.setup.js';
 
 async function bootstrap() {
   const port = Number(process.env.PORT) || 4173;
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+  const app = await NestFactory.create(AppModule, new NodeAdapter(), {
     ...APP_OPTIONS,
     logger: ['warn', 'error'],
   });

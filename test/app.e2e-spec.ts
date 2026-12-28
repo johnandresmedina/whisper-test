@@ -1,7 +1,7 @@
 import { mkdtemp, readdir, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import type { NestExpressApplication } from '@nestjs/platform-express';
+import { type NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
 import { Test } from '@nestjs/testing';
 import request, { type Response } from 'supertest';
 import { expect, onTestFinished, test, vi } from 'vitest';
@@ -33,7 +33,7 @@ async function start(
     .useValue(tempRoot)
     .compile();
 
-  const app = testing.createNestApplication<NestExpressApplication>({
+  const app = testing.createNestApplication<NestNodeApplication>(new NodeAdapter(), {
     ...APP_OPTIONS,
     logger: false,
   });
@@ -140,7 +140,7 @@ test('serves the page and its options', async () => {
   await get('/')
     .expect(200, /<title>Transcriber<\/title>/)
     .expect('cache-control', 'no-store')
-    .expect('content-security-policy', /default-src 'self'/);
+    .expect('content-security-policy', /default-src 'self'.*frame-ancestors 'none'/);
 
   const options = (await get('/api/options').expect(200)).body as {
     languages: string[][];

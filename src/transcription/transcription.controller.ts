@@ -8,7 +8,7 @@ import {
   Req,
   Res,
 } from '@nestjs/common';
-import type { Request, Response } from 'express';
+import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
 import { QUALITIES, Quality } from '../models/model-catalog.js';
 import { ModelsService } from '../models/models.service.js';
 import { LANGUAGES } from './languages.js';
@@ -48,8 +48,8 @@ class TranscriptionController {
     language: string,
     @Query('quality', new ParseEnumPipe(Quality, { exceptionFactory }))
     quality: Quality,
-    @Req() req: Request,
-    @Res() res: Response,
+    @Req() req: NodeRequest,
+    @Res() res: NodeResponse,
   ): Promise<void> {
     const abort = new AbortController();
     res.on('close', () => abort.abort());
